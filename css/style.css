@@ -69,7 +69,7 @@ nav a{opacity:.85}nav a:hover{opacity:1;text-decoration:underline;text-underline
 /* approach */
 .split{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;background:var(--surf);color:var(--ink)}
 .split .img{background:#141414;min-height:380px;display:grid;place-items:center}
-.split .img img{width:100%;height:100%;object-fit:cover;object-position:center 25%}.split{background:linear-gradient(135deg,#1c1c1c,#080808);border:1px solid var(--line)}
+.split .img{position:relative;overflow:hidden}.split .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}.split{background:linear-gradient(135deg,#1c1c1c,#080808);border:1px solid var(--line)}
 .split .txt{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:18px}
 .split small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .split h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05}
