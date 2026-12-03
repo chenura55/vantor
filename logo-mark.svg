@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -40 220 180" role="img" aria-label="VANTOR mark"><title>VANTOR</title><clipPath id="cm"><rect x="-20" y="0" width="140" height="100"/></clipPath>
+<mask id="mm" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="160"><rect x="-20" y="-20" width="140" height="160" fill="#fff"/><rect x="47.0" y="-20" width="6" height="160" fill="#000"/></mask>
+<g clip-path="url(#cm)"><g mask="url(#mm)" stroke="#fff" stroke-width="18" fill="none" stroke-miterlimit="8"><path d="M-6 -12L50 100L106 -12"/></g></g></svg>

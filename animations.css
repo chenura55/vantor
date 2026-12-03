@@ -1,0 +1,93 @@
+/* VANTOR animations: loaded after style.css. Remove the <link> in index.html to turn them all off. */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes artIn{from{opacity:0;transform:translateX(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes beat{0%{transform:scale(1)}25%{transform:scale(1.35)}50%{transform:scale(1)}75%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes under{from{background-size:0 1.5px}to{background-size:100% 1.5px}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@keyframes waRing{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@keyframes waIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.1)}}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+
+/* Hero entrance */
+.hero .main>div:first-child>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero .main>div:first-child>:nth-child(1){animation-delay:.05s}
+.hero .main>div:first-child>:nth-child(2){animation-delay:.15s}
+.hero .main>div:first-child>:nth-child(3){animation-delay:.28s}
+.hero .main>div:first-child>:nth-child(4){animation-delay:.4s}
+.hero .art{animation:artIn 1s .2s cubic-bezier(.2,.7,.2,1) backwards}
+.hero .art img{animation:float 7s ease-in-out 1.3s infinite}
+
+/* Scroll reveal (classes added by js/animations.js) */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s;transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* Buttons */
+.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s,background .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,255,255,.14)}
+.btn:active{transform:scale(.96)}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:55%;height:100%;transform:skewX(-20deg);background:linear-gradient(100deg,transparent,rgba(0,0,0,.16),transparent);transition:left .65s;pointer-events:none}
+.btn.out::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent)}
+.btn:hover::after{left:140%}
+.btn span[aria-hidden]{display:inline-block;transition:transform .3s}
+.btn:hover span[aria-hidden]{transform:translateX(7px)}
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(0,0,0,.2);transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none}
+.btn.out .ripple{background:rgba(255,255,255,.3)}
+
+/* Header icons and nav */
+.ib{border-radius:50%;transition:background .25s,transform .2s}
+.ib:hover{background:rgba(255,255,255,.09)}
+.ib:active{transform:scale(.88)}
+.ib svg{transition:transform .3s}
+#sBtn:hover svg{transform:scale(1.18) rotate(-14deg)}
+#menuBtn:hover svg{transform:scaleX(.82)}
+#wBtn:hover svg{animation:beat .7s}
+#cBtn:hover svg,.wiggle svg{animation:wiggle .6s}
+.cnt.bump{animation:pop .45s}
+nav a{position:relative}
+nav a:hover{text-decoration:none}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.logo{transition:opacity .3s,transform .3s}
+.logo:hover{opacity:.8;transform:translateX(3px)}
+
+/* Product cards */
+.card .pic{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.card:hover .pic{transform:translateY(-6px);box-shadow:0 26px 44px rgba(0,0,0,.6)}
+.card h3{transition:letter-spacing .3s}
+.card:hover h3{letter-spacing:.04em}
+.badge{animation:ring 2.4s infinite}
+.heart{transition:transform .25s,background .25s}
+.heart:hover{transform:scale(1.14)}
+.heart:active{transform:scale(.88)}
+.heart:hover svg{animation:beat .7s}
+.heart[aria-pressed="true"] svg{animation:beat .6s}
+.add{border-bottom:0;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) left bottom/100% 1.5px no-repeat;transition:transform .2s}
+.add:hover{animation:under .45s;transform:translateX(3px)}
+.add:active{transform:scale(.92)}
+
+/* Categories, reviews, features */
+.cat{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.cat:hover,.js .cat.rv.in:hover{transform:translateY(-6px);box-shadow:0 26px 44px rgba(0,0,0,.6)}
+.cat span{transition:transform .3s}
+.cat:hover span{transform:translateX(6px)}
+.rev{transition:transform .4s,box-shadow .4s,border-color .4s}
+.rev:hover,.js .rev.rv.in:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 56px rgba(0,0,0,.55)}
+.revs::before{animation:drift 12s ease-in-out infinite alternate}
+.feats div{transition:transform .3s,opacity .3s}
+.feats div:hover{transform:translateY(-4px);opacity:1}
+.news input{transition:box-shadow .25s,border-color .25s}
+.news input:focus{outline:0;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
+
+/* Cart and WhatsApp */
+.line{animation:rise .35s backwards}
+.wa{animation:waIn .6s 1.2s backwards,waRing 2.4s 1.8s infinite;transition:transform .25s}
+.wa:hover{transform:scale(1.12) rotate(-8deg)}
+
+@media (prefers-reduced-motion:reduce){
+ .js .rv{opacity:1;transform:none;transition:none}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
